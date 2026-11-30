@@ -1,0 +1,84 @@
+# Create README repository in GitHub for my notes on my CS experience, and link them to Linux #
+
+
+**Assignment:** Edit my account on GitHub to make it public and ready to share, and learn how to push files from my LInux Terminal. (Personal Project).
+
+**What I tried on my own:** Not much, since I'm still new at this and I have to check for commands and tools every time. 
+				But what I did (with the help of web and Claude's free plan) is the whole proces of SSH (yes, Secure Shell) with GitHub
+				 and the first file upload.  
+
+**Steps:** 
+	- "Sudo apt install git" and "sudo apt install git-hub". Because I started this process in a different time before, I checked 
+			if it was ok with "git --version" and "git-hub --version".
+	- Checked my configuration with "cat ~/.gitconfig" and gave me user.name and user.email that I didn't want to use anymore, so I had to modify those on the web. 
+	- Changed my profile name and some settings in my account online. Email settings: checked "Keep my email private" and used the one provied by GH.
+	- Then checked "Block command line pushes that expose my email" to make sure I don't reveal my other email address when uploading new stuff. 
+	- Terminal: used "git config user.name" and "-user.email" to update my info. Double checked changes with "cat ~/.gitconfig"
+	- Time to check credentials:
+			ssh-keygen -t ed25519 -C "ID+private@noreply". SSH-Keygen is the tool (OpenSSH) that brings the algorithm ed25519 to create the key.
+									-C is the comment to save everything as text.
+	- ERROR: "No such file or directory". During this procedure, the command tries to save the keys (public and private) into a generic directory. Because I
+			didn't put the rigth name of the file that I'd created before, I couldn't do it. 
+	- I finally saved the keys during the process by creating a file with the tool "touch". However, the command created a file named "touch 'filename'"
+			with a space in between, and keeping the word "touch". This got me into future trouble.
+	-The output for the previous command was the two keys, the fingerprint, and the key's randomart image.
+	- Web: paste your SSH fingerprint (saved in the .pub file) onto the box in the SSH and GPG keys section in GitHub.
+	- ERROR: make sure you're copying the key and not the whole text of the fingerprint. Finally manage to do it. 
+	- Terminal: used "ssh -T git@github.com" to try and connect. ERROR: The authenticity of host 'github.com (4.237.22.38)' can't be established.
+			ED25519 key fingerprint is: "FIngerprint". This key is not known by any other names.
+	- THEN, I realised two things: the key files were not in the directory where github was looking them for, and the name of the files had a space in between
+			 (remember, "touch 'filename'"). So, managed to use the "mv" tool (and I had to use quotes to specify the file names) to change
+			the file location, and tried again with "ssh -T git@github.com". 
+			Output: "Hi rong00-hub! You've successfully authenticated, but GitHub does not provide shell access."
+	- Continuing: "git clone git@github.com:rong00-hub/cybersec-learning-log.git" to clone the repository that I had created on the web and 
+			link it to my terminal. ERROR: wrong names again. Check that the repository name matches with what you are typing. 
+	- After a couple tries, managed to do it. Yay!
+			Cloning into 'cybersec-learning-log'...
+			remote: Enumerating objects: 6, done.
+			remote: Counting objects: 100% (6/6), done.
+			remote: Compressing objects: 100% (5/5), done.
+			remote: Total 6 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+			Receiving objects: 100% (6/6), done.
+	
+	-Next few steps are the creation of directories and files, and the commit command and push to upload in the end:
+
+	user@terminal:$ git status
+	On branch main
+	Your branch is up to date with 'origin/main'.
+
+	Untracked files:
+	(use "git add <file>..." to include in what will be committed)
+		02-linux/
+
+	nothing added to commit but untracked files present (use "git add" to track)
+	user@terminal:$ git add . (not sure if anything happened here)
+	user@terminal:$ git commit -m "Add first Linux notes"
+	[main 328e4d1] Add first Linux notes
+	 1 file changed, 18 insertions(+)
+	 create mode 100644 02-linux/11-30-2026-curl-grep-paths.md
+	user@terminal:$ git push
+	Enumerating objects: 5, done.
+	Counting objects: 100% (5/5), done.
+	Delta compression using up to 4 thread
+	Compressing objects: 100% (4/4), done.
+	Writing objects: 100% (4/4), 1.21 KiB | 1.21 MiB/s, done.
+	Total 4 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+	To github.com:rong00-hub/cybersec-learning-log.git
+	   b2d39e0..328e4d1  main -> main
+
+								**End of the Story**
+
+**Where I got stuck:**
+	- I didn't realise that the directory where I was standing on would affect future processes (when github tries to connect)
+	- I created files during the process of generating an SSH key (which I thought it was cever) but then that affected the process because I had a space within the name.
+	- I didn't really understood if what I was creating was a repository or a readme file (in the terminal) so I struggled a bit to "clone" until I got it.
+
+**What the guide taught me:** 
+	- SSH Keygen is a process within Linux, independent from github. Awareness of "pwd" (where are you standing on) is a must.
+	- 'ssh -T git@github' is the process where your terminal tries to connect with the web. Awareness of filenames and locations is a must. 
+	- To create a README file in github you need a repository. The name of the repository is what you are going to 'clone' from your terminal. 
+**Key concept:** A regex describes a pattern, not a literal text. Quotes protect it from the shell, and a negated set tells `grep` where a match must stop.
+
+**Tools used:** 'ssh-keygen', 'ssh -T git@github.com', 'cd', 'rm', 'mv', 'Nano', 'git status', 'git add .', 'git commit -m', 'git clone', 'git push'.
+
+**Still to understand:** More in depth tools and concepts of GitHub, and also Nano.
